@@ -1,0 +1,12 @@
+{
+  "n_patients": 986,
+  "n_genes_complete": 17993,
+  "n_arms": 13,
+  "pcr_rate": 0.3235294117647059,
+  "platforms": {
+    "GPL20078": 653,
+    "GPL30493": 333
+  },
+  "platform_auc_top10_pcs": 0.5399939447586708,
+  "platform_auc_sd": 0.042064327107633324
+}

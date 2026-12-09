@@ -45,28 +45,38 @@ ARM_CODES = {
 }
 
 
-def _parse_series_matrix(path: Path, platform: str) -> pd.DataFrame:
-    """Read the '!Sample_characteristics_ch1' lines ("key: value") into a table."""
+def _parse_series_matrix(path: Path, platform: str | None = None) -> pd.DataFrame:
+    """Read the '!Sample_characteristics_ch1' lines ("key: value") into a table.
+
+    The platform is read from the file's own '!Sample_platform_id' line unless given,
+    so the function works on any staged copy of a GEO series matrix, whatever it's called.
+    """
     rows: dict[str, list[str]] = {}
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         for line in fh:
             if line.startswith("!Sample_geo_accession"):
                 rows["gsm"] = [v.strip('"') for v in line.rstrip("\n").split("\t")[1:]]
+            elif line.startswith("!Sample_platform_id") and platform is None:
+                rows["platform"] = [v.strip('"') for v in line.rstrip("\n").split("\t")[1:]]
             elif line.startswith("!Sample_characteristics_ch1"):
                 vals = [v.strip('"') for v in line.rstrip("\n").split("\t")[1:]]
                 key = vals[0].split(":", 1)[0].strip()
                 rows[key] = [v.split(":", 1)[1].strip() if ":" in v else np.nan for v in vals]
     df = pd.DataFrame(rows)
-    df["platform"] = platform
+    if platform is not None:
+        df["platform"] = platform
     return df
 
 
 def load_clinical(raw_dir: Path = RAW) -> pd.DataFrame:
-    """One row per patient: patient_id, gsm, platform, hr, her2, mp, pcr, arm, arm_code."""
-    parts = [
-        _parse_series_matrix(raw_dir / "series_matrix_GPL20078.txt.gz", "GPL20078"),
-        _parse_series_matrix(raw_dir / "series_matrix_GPL30493.txt.gz", "GPL30493"),
-    ]
+    """One row per patient, from the two GEO series matrices in `raw_dir` (see load_clinical_files)."""
+    return load_clinical_files([raw_dir / "series_matrix_GPL20078.txt.gz",
+                                raw_dir / "series_matrix_GPL30493.txt.gz"])
+
+
+def load_clinical_files(paths: list[Path]) -> pd.DataFrame:
+    """One row per patient: patient_id, gsm, platform, hr, her2, mp, pcr, arm, arm_code, subtype."""
+    parts = [_parse_series_matrix(Path(p)) for p in paths]
     df = pd.concat(parts, ignore_index=True).rename(
         columns={"patient id": "patient_id", "adjustment method": "adjustment"})
     for col in ("hr", "her2", "mp", "pcr"):
@@ -86,7 +96,12 @@ def load_clinical(raw_dir: Path = RAW) -> pd.DataFrame:
 
 def load_expression(raw_dir: Path = RAW) -> pd.DataFrame:
     """Gene-level log2 expression as a patients × genes DataFrame (float32)."""
-    expr = pd.read_csv(raw_dir / "expression_gene_level.txt.gz", sep="\t", index_col=0)
+    return load_expression_file(raw_dir / "expression_gene_level.txt.gz")
+
+
+def load_expression_file(path: Path) -> pd.DataFrame:
+    """Read a genes × patients matrix (TSV, optionally gzipped) and return patients × genes (float32)."""
+    expr = pd.read_csv(path, sep="\t", index_col=0)
     expr.columns = expr.columns.astype(str)
     expr = expr.T.astype(np.float32)            # rows = patients, columns = genes
     expr.index.name = "patient_id"
@@ -95,7 +110,16 @@ def load_expression(raw_dir: Path = RAW) -> pd.DataFrame:
 
 def load_ispy2(raw_dir: Path = RAW) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (clinical, expression) restricted to patients present in both, same order."""
-    clin, expr = load_clinical(raw_dir), load_expression(raw_dir)
+    return align(load_clinical(raw_dir), load_expression(raw_dir))
+
+
+def load_ispy2_files(expression: Path, series_matrices: list[Path]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Same as load_ispy2, from explicit file paths (as staged by Nextflow)."""
+    return align(load_clinical_files(series_matrices), load_expression_file(expression))
+
+
+def align(clin: pd.DataFrame, expr: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Keep patients present in both tables with a known pCR, in the same order."""
     ids = clin.index.intersection(expr.index)
     clin = clin.loc[ids]
     clin = clin[clin["pcr"].notna()]
