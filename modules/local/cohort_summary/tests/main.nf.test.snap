@@ -1,0 +1,103 @@
+{
+    "table1": {
+        "content": [
+            "arm,subtype,n,pcr_n,pcr_rate,ci_lo,ci_hi\nARM_A,HR+HER2-,23,3,0.130,0.045,0.321\nARM_A,TNBC,33,29,0.879,0.727,0.952\nARM_B,HR+HER2-,28,6,0.214,0.102,0.395\nARM_B,TNBC,30,12,0.400,0.246,0.577\nARM_C,HR+HER2-,29,3,0.103,0.036,0.264\nARM_C,TNBC,34,14,0.412,0.264,0.578\nCTRL,HR+HER2-,36,4,0.111,0.044,0.253\nCTRL,TNBC,27,14,0.519,0.340,0.693\n"
+        ],
+        "timestamp": "2026-12-12T15:28:33.597484986",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "synthetic trial - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "cohort_summary.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig1_cohort.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig1_cohort_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table1_cohort.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "fig1_cohort_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table1_cohort_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "2": [
+                    [
+                        "COHORT_SUMMARY",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "3": [
+                    [
+                        "COHORT_SUMMARY",
+                        "python",
+                        "3.11.11"
+                    ]
+                ],
+                "mqc": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "fig1_cohort_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table1_cohort_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "cohort_summary.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig1_cohort.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig1_cohort_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table1_cohort.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions_armbenefit": [
+                    [
+                        "COHORT_SUMMARY",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "COHORT_SUMMARY",
+                        "python",
+                        "3.11.11"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T15:28:43.893384498",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

@@ -1,0 +1,140 @@
+{
+    "synthetic trial - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.clinical.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "synthetic.expression.tsv.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.checksums.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.prepare.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "PREPARE_COHORT",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "4": [
+                    [
+                        "PREPARE_COHORT",
+                        "python",
+                        "3.11.11"
+                    ]
+                ],
+                "checksums": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.checksums.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "cohort": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.clinical.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "synthetic.expression.tsv.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "json": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.prepare.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_armbenefit": [
+                    [
+                        "PREPARE_COHORT",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PREPARE_COHORT",
+                        "python",
+                        "3.11.11"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T15:30:16.04459961",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    },
+    "synthetic trial - tidy input": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "synthetic",
+                        "format": "tidy"
+                    },
+                    "synthetic.checksums.tsv:md5,3eee7b44b84e5421f3ddb5e89e087c2b"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "synthetic",
+                        "format": "tidy"
+                    },
+                    "synthetic.prepare.json:md5,3c1b906a3643f55b28cd7322f41b423f"
+                ]
+            ],
+            {
+                "versions_armbenefit": [
+                    [
+                        "PREPARE_COHORT",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PREPARE_COHORT",
+                        "python",
+                        "3.11.11"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T15:30:05.997766683",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}
