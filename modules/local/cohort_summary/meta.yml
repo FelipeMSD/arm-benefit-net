@@ -1,0 +1,43 @@
+name: "cohort_summary"
+description: Cohort tables (pCR by arm x subtype, platform x arm), Figure 1 and a PCA-based batch check, with MultiQC custom content
+keywords:
+  - machine-learning
+  - clinical-trials
+  - transcriptomics
+tools:
+  - armbenefit:
+      description: Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)
+      homepage: https://github.com/FelipeMSD/arm-benefit-net
+      doi: 10.5281/zenodo.24246595
+      licence: ["MIT"]
+input:
+  - meta:
+      type: map
+      description: Groovy map with cohort information
+  - clinical:
+      type: file
+      description: Tidy clinical CSV
+      pattern: "*.clinical.csv"
+  - expression:
+      type: file
+      description: Tidy expression TSV
+      pattern: "*.expression.tsv.gz"
+output:
+  results:
+    - results:
+        type: file
+        description: Tables, summary JSON and Figure 1
+        pattern: "*.{csv,json,png}"
+  mqc:
+    - mqc:
+        type: file
+        description: MultiQC custom-content tables and images
+        pattern: "*_mqc.{tsv,png}"
+  versions_armbenefit:
+    - versions:
+        type: string
+        description: armbenefit version (published to the `versions` topic)
+authors:
+  - "@FelipeMSD"
+maintainers:
+  - "@FelipeMSD"

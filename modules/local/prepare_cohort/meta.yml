@@ -1,0 +1,48 @@
+name: "prepare_cohort"
+description: Build a tidy cohort (clinical + expression) from GEO series matrices or tidy files, with SHA-256 checksums of every input
+keywords:
+  - machine-learning
+  - clinical-trials
+  - transcriptomics
+tools:
+  - armbenefit:
+      description: Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)
+      homepage: https://github.com/FelipeMSD/arm-benefit-net
+      doi: 10.5281/zenodo.24246595
+      licence: ["MIT"]
+input:
+  - meta:
+      type: map
+      description: Groovy map with cohort information: [ id:'ispy2', format:'geo' | 'tidy' ]
+  - expression:
+      type: file
+      description: Gene-level expression matrix, genes x patients (TSV, optionally gzipped)
+      pattern: "*.{tsv,txt,tsv.gz,txt.gz}"
+  - clinical:
+      type: file
+      description: GEO series matrices (format geo) or one tidy clinical CSV (format tidy)
+      pattern: "*.{txt.gz,csv}"
+output:
+  cohort:
+    - cohort:
+        type: file
+        description: Tidy clinical CSV and expression TSV of the cohort
+        pattern: "*.{clinical.csv,expression.tsv.gz}"
+  checksums:
+    - checksums:
+        type: file
+        description: SHA-256 and size of every input file
+        pattern: "*.checksums.tsv"
+  json:
+    - json:
+        type: file
+        description: Patient, gene and arm counts
+        pattern: "*.prepare.json"
+  versions_armbenefit:
+    - versions:
+        type: string
+        description: armbenefit version (published to the `versions` topic)
+authors:
+  - "@FelipeMSD"
+maintainers:
+  - "@FelipeMSD"

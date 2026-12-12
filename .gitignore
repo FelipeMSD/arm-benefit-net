@@ -25,3 +25,14 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Nextflow / nf-test (pipeline runs; outputs go to --outdir, never committed) ---
+.nextflow*
+work/
+.nf-test/
+.nf-test.log
+null/
+.lineage/
+testing/
+testing*
+nf_results*/

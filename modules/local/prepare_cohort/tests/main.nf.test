@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process PREPARE_COHORT"
+    script "../main.nf"
+    process "PREPARE_COHORT"
+    tag "modules"
+    tag "modules_local"
+    tag "prepare_cohort"
+
+    test("synthetic trial - tidy input") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), [ file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true) ] ]
+                """
+            }
+        }
+        then {
+            assert process.success
+            def summary = path(process.out.json[0][1]).json
+            assertAll(
+                { assert summary.n_patients == 240 },
+                { assert summary.n_genes == 300 },
+                { assert summary.n_arms == 4 },
+                { assert path(process.out.cohort[0][1]).readLines().size() == 241 },
+                // checksums and counts are deterministic: snapshot them
+                { assert snapshot(process.out.checksums, process.out.json, process.out.findAll { key, val -> key.startsWith('versions') }).match() }
+            )
+        }
+    }
+
+    test("synthetic trial - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), [ file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true) ] ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

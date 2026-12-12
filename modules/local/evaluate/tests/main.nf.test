@@ -1,0 +1,63 @@
+nextflow_process {
+
+    name "Test Process EVALUATE"
+    script "../main.nf"
+    process "EVALUATE"
+    config "./nextflow.config"
+    tag "modules"
+    tag "modules_local"
+    tag "evaluate"
+
+    setup {
+        run("BENCHMARK_FOLD") {
+            script "../../benchmark_fold/main.nf"
+            config "../../benchmark_fold/tests/nextflow.config"
+            process {
+                """
+                input[0] = channel.of(0, 1, 2).map { fold ->
+                    [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), 0, fold ]
+                }
+                """
+            }
+        }
+    }
+
+    test("synthetic trial - gather three folds") {
+        when {
+            process {
+                """
+                input[0] = BENCHMARK_FOLD.out.oof.groupTuple(size: 3).join(BENCHMARK_FOLD.out.tuning.groupTuple(size: 3))
+                """
+            }
+        }
+        then {
+            assert process.success
+            def names = process.out.results[0][1].collect { f -> file(f).name }
+            def t2 = path(process.out.results[0][1].find { f -> file(f).name == 'table2_prediction.csv' }).csv
+            assertAll(
+                { assert names.containsAll(['table2_prediction.csv', 'table3_benefit.csv', 'table4_policy.csv',
+                                            'fig2_prediction.png', 'fig3_benefit.png', 'fig4_policy.png']) },
+                { assert t2.rowCount == 2 },
+                { assert t2.columns['n'].every { n -> (n as int) == 240 } },
+                { assert t2.columns['auc'].every { a -> (a as double) > 0 && (a as double) < 1 } }
+            )
+        }
+    }
+
+    test("synthetic trial - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], [ file("${projectDir}/assets/test/synthetic_trial.clinical.csv") ], [ file("${projectDir}/assets/test/synthetic_trial.clinical.csv") ] ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

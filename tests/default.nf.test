@@ -1,0 +1,46 @@
+nextflow_pipeline {
+
+    name "Test pipeline"
+    script "../main.nf"
+    tag "pipeline"
+
+    test("-profile test") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+                // Point the test samplesheet at the synthetic trial in this checkout, so the
+                // test runs offline and always uses the files of the commit under test.
+                input  = {
+                    def sheet = new File("$outputDir/samplesheet_local.csv")
+                    sheet.parentFile.mkdirs()
+                    sheet.text = "id,format,expression,clinical_1,clinical_2\n" +
+                        "synthetic,tidy,${baseDir}/assets/test/synthetic_trial.expression.tsv.gz,${baseDir}/assets/test/synthetic_trial.clinical.csv,\n"
+                    sheet.toString()
+                }.call()
+            }
+        }
+
+        then {
+            // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'samplesheet_local.csv'])
+            // stable_content: files whose content is deterministic (see tests/.nftignore)
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def table2 = path("$outputDir/evaluate/synthetic/table2_prediction.csv").csv
+            assert workflow.success
+            assertAll(
+                // every model was evaluated on all 240 synthetic patients
+                { assert table2.rowCount == 7 },
+                { assert table2.columns['n'].every { n -> (n as int) == 240 } },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/armbenefit_software_mqc_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_path,
+                    // All files with stable contents
+                    stable_content
+                ).match() }
+            )
+        }
+    }
+}

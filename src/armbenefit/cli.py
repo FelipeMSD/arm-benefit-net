@@ -55,6 +55,13 @@ def mqc_image(src: Path, dest: Path):
     shutil.copyfile(src, dest)
 
 
+def read_tuning(files) -> pd.DataFrame:
+    """Concatenate per-fold tuning tables, skipping empty files (runs without neural networks)."""
+    frames = [pd.read_csv(f) for f in files if Path(f).stat().st_size > 0]
+    frames = [f for f in frames if len(f)]
+    return pd.concat(frames) if frames else pd.DataFrame(columns=["rep", "fold", "model", "dropout", "weight_decay"])
+
+
 def _benefit_args(p):
     p.add_argument("--control", default="CTRL", help="control arm code (default CTRL)")
     p.add_argument("--all-her2", action="store_true",
@@ -136,8 +143,7 @@ def cmd_evaluate(a):
     for f in ("fig2_prediction", "fig3_benefit", "fig4_policy"):
         mqc_image(out / f"{f}.png", out / f"{f}_mqc.png")
     if a.tuning:
-        pd.concat([pd.read_csv(f) for f in a.tuning]).sort_values(["rep", "fold", "model"]) \
-            .to_csv(out / "tuning_choices.csv", index=False)
+        read_tuning(a.tuning).sort_values(["rep", "fold", "model"]).to_csv(out / "tuning_choices.csv", index=False)
 
 
 def cmd_explain(a):
@@ -148,7 +154,7 @@ def cmd_explain(a):
                                       her2_negative=not a.all_her2)
     do, wd = 0.6, 1e-2
     if a.tuning:
-        t = pd.concat([pd.read_csv(f) for f in a.tuning])
+        t = read_tuning(a.tuning)
         t = t[t.model == "ArmNet"]
         if len(t):
             do, wd = (float(x) for x in t[["dropout", "weight_decay"]].mode().iloc[0])

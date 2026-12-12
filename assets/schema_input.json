@@ -1,0 +1,46 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/FelipeMSD/arm-benefit-net/main/assets/schema_input.json",
+    "title": "FelipeMSD/arm-benefit-net pipeline - params.input schema",
+    "description": "One row per cohort. 'geo': a GEO gene-level matrix plus the series matrices (I-SPY2-style annotations). 'tidy': an expression TSV plus one tidy clinical CSV (columns patient_id, hr, her2, mp, pcr, arm_code, platform).",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$",
+                "errorMessage": "Cohort id must be provided and may contain only letters, digits, '_', '.' or '-'",
+                "meta": ["id"]
+            },
+            "format": {
+                "type": "string",
+                "enum": ["geo", "tidy"],
+                "errorMessage": "format must be 'geo' or 'tidy'",
+                "meta": ["format"]
+            },
+            "expression": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.(tsv|txt)(\\.gz)?$",
+                "errorMessage": "Expression matrix must exist, contain no spaces and end in .tsv, .txt, .tsv.gz or .txt.gz"
+            },
+            "clinical_1": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.(csv|txt\\.gz)$",
+                "errorMessage": "clinical_1 must exist: a tidy clinical .csv (format tidy) or a GEO series matrix .txt.gz (format geo)"
+            },
+            "clinical_2": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.txt\\.gz$",
+                "errorMessage": "clinical_2 is optional: a second GEO series matrix .txt.gz (e.g. a second platform)"
+            }
+        },
+        "required": ["id", "format", "expression", "clinical_1"]
+    }
+}

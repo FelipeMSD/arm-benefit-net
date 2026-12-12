@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process BENCHMARK_FOLD"
+    script "../main.nf"
+    process "BENCHMARK_FOLD"
+    config "./nextflow.config"
+    tag "modules"
+    tag "modules_local"
+    tag "benchmark_fold"
+
+    test("synthetic trial - one fold, fast models") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), 0, 1 ]
+                """
+            }
+        }
+        then {
+            assert process.success
+            def oof = path(process.out.oof[0][1]).csv(sep: ',', decompress: true)
+            assertAll(
+                // 240 patients / 3 folds = 80 held-out patients, predicted by each of 2 models
+                { assert oof.rowCount == 160 },
+                { assert oof.columnNames.containsAll(['p_CTRL', 'p_ARM_A', 'p_ARM_B', 'p_ARM_C', 'model', 'rep', 'fold']) },
+                { assert oof.columns['p_CTRL'].every { p -> (p as double) >= 0 && (p as double) <= 1 } },
+                { assert file(process.out.oof[0][1]).name == 'synthetic.rep0_fold1.oof.csv.gz' }
+            )
+        }
+    }
+
+    test("synthetic trial - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), 0, 1 ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

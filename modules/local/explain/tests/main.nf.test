@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process EXPLAIN"
+    script "../main.nf"
+    process "EXPLAIN"
+    config "./nextflow.config"
+    tag "modules"
+    tag "modules_local"
+    tag "explain"
+
+    test("synthetic trial - two arms, small ensemble") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), [] ]
+                input[1] = []
+                """
+            }
+        }
+        then {
+            assert process.success
+            def info = path(process.out.results[0][1].find { f -> file(f).name == 'explain.json' }).json
+            assertAll(
+                { assert info.explain_arms == ['ARM_A', 'ARM_B'] },
+                // Integrated Gradients completeness: attributions sum to the output difference
+                { assert info.ig_completeness_error.values().every { e -> e < 0.05 } }
+            )
+        }
+    }
+
+    test("synthetic trial - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true), [] ]
+                input[1] = []
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

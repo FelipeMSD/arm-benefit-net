@@ -1,0 +1,47 @@
+nextflow_process {
+
+    name "Test Process COHORT_SUMMARY"
+    script "../main.nf"
+    process "COHORT_SUMMARY"
+    tag "modules"
+    tag "modules_local"
+    tag "cohort_summary"
+
+    test("synthetic trial") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true) ]
+                """
+            }
+        }
+        then {
+            assert process.success
+            def files = process.out.results[0][1].collect { f -> file(f).name }
+            def table1 = process.out.results[0][1].find { f -> file(f).name == 'table1_cohort.csv' }
+            assertAll(
+                { assert files.containsAll(['table1_cohort.csv', 'table_platform_by_arm.csv', 'cohort_summary.json', 'fig1_cohort.png']) },
+                { assert process.out.mqc[0][1].size() == 4 },
+                // Table 1 counts are deterministic
+                { assert snapshot(path(table1).text).match('table1') }
+            )
+        }
+    }
+
+    test("synthetic trial - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'synthetic', format:'tidy' ], file("${projectDir}/assets/test/synthetic_trial.clinical.csv", checkIfExists: true), file("${projectDir}/assets/test/synthetic_trial.expression.tsv.gz", checkIfExists: true) ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

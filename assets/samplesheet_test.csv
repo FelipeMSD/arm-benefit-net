@@ -1,0 +1,2 @@
+id,format,expression,clinical_1,clinical_2
+synthetic,tidy,https://raw.githubusercontent.com/FelipeMSD/arm-benefit-net/main/assets/test/synthetic_trial.expression.tsv.gz,https://raw.githubusercontent.com/FelipeMSD/arm-benefit-net/main/assets/test/synthetic_trial.clinical.csv,

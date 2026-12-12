@@ -1,0 +1,63 @@
+name: nf-test
+# Runs every nf-test test (the five local modules + the whole pipeline on the synthetic
+# trial) with Docker. The container is built from this commit's Dockerfile first, so a pull
+# request is always tested against its own code, not against the last published image.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "lessons/**", "**/*.md", "**/*.png"]
+  pull_request:
+    paths-ignore: ["docs/**", "lessons/**", "**/*.md", "**/*.png"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NFT_VER: "0.9.5"
+  NXF_ANSI_LOG: false
+
+jobs:
+  nf-test:
+    name: "nf-test | docker | Nextflow ${{ matrix.NXF_VER }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        NXF_VER: ["25.10.4", "latest-everything"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the pipeline container from this commit
+        run: docker build -t ghcr.io/felipemsd/arm-benefit-net:0.2.0 .
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Nextflow
+        uses: nf-core/setup-nextflow@v2
+        with:
+          version: ${{ matrix.NXF_VER }}
+
+      - name: Set up nf-test
+        uses: nf-core/setup-nf-test@v1
+        with:
+          version: ${{ env.NFT_VER }}
+
+      - name: Run nf-test
+        continue-on-error: ${{ matrix.NXF_VER == 'latest-everything' }}
+        run: nf-test test --profile=+docker --verbose --ci --tap=test.tap
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nf-test-${{ matrix.NXF_VER }}
+          path: test.tap
+          if-no-files-found: ignore
