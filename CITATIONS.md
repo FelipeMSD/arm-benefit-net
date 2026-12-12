@@ -8,9 +8,37 @@
 
 > Di Tommaso P, Chatzou M, Floden EW, Barja PP, Palumbo E, Notredame C. Nextflow enables reproducible computational workflows. Nat Biotechnol. 2017 Apr 11;35(4):316-319. doi: 10.1038/nbt.3820. PubMed PMID: 28398311.
 
+## Data
+
+- [I-SPY2-990](https://doi.org/10.1016/j.ccell.2022.05.005) (GEO GSE194040)
+
+  > Wolf DM, et al. Redefining breast cancer subtypes to guide treatment prioritization and maximize response: predictive biomarkers across 10 cancer therapies. Cancer Cell. 2022;40(6):609-623. doi: 10.1016/j.ccell.2022.05.005.
+
+- [IMvigor210](https://doi.org/10.1038/nature25501) (gene signatures used in `assets/gene_sets_ispy2.json`; CC BY 3.0)
+
+  > Mariathasan S, et al. TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion of T cells. Nature. 2018;554:544-548. doi: 10.1038/nature25501.
+
 ## Pipeline tools
 
+- [PyTorch](https://arxiv.org/abs/1912.01703)
 
+  > Paszke A, et al. PyTorch: an imperative style, high-performance deep learning library. NeurIPS 2019.
+
+- [scikit-learn](https://jmlr.org/papers/v12/pedregosa11a.html)
+
+  > Pedregosa F, et al. Scikit-learn: machine learning in Python. JMLR. 2011;12:2825-2830.
+
+- [LightGBM](https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree)
+
+  > Ke G, et al. LightGBM: a highly efficient gradient boosting decision tree. NeurIPS 2017.
+
+- [Captum](https://arxiv.org/abs/2009.07896)
+
+  > Kokhlikyan N, et al. Captum: a unified and generic model interpretability library for PyTorch. 2020.
+
+- [statsmodels](https://doi.org/10.25080/Majora-92bf1922-011)
+
+  > Seabold S, Perktold J. statsmodels: econometric and statistical modeling with Python. Proc. 9th Python in Science Conference. 2010.
 
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 

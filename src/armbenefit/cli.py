@@ -57,8 +57,16 @@ def mqc_image(src: Path, dest: Path):
 
 def read_tuning(files) -> pd.DataFrame:
     """Concatenate per-fold tuning tables, skipping empty files (runs without neural networks)."""
-    frames = [pd.read_csv(f) for f in files if Path(f).stat().st_size > 0]
-    frames = [f for f in frames if len(f)]
+    frames = []
+    for f in files:
+        if not Path(f).is_file():               # e.g. an unmatched glob when no folds were tuned
+            continue
+        try:
+            df = pd.read_csv(f)
+        except pd.errors.EmptyDataError:        # header-less file from an older run
+            continue
+        if len(df):
+            frames.append(df)
     return pd.concat(frames) if frames else pd.DataFrame(columns=["rep", "fold", "model", "dropout", "weight_decay"])
 
 

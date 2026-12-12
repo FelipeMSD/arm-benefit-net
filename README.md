@@ -3,10 +3,15 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24246595.svg)](https://doi.org/10.5281/zenodo.24246595)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![ci](https://github.com/FelipeMSD/arm-benefit-net/actions/workflows/ci.yml/badge.svg)](https://github.com/FelipeMSD/arm-benefit-net/actions/workflows/ci.yml)
+[![nf-test](https://github.com/FelipeMSD/arm-benefit-net/actions/workflows/nf-test.yml/badge.svg)](https://github.com/FelipeMSD/arm-benefit-net/actions/workflows/nf-test.yml)
+[![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
+[![nf-core template version](https://img.shields.io/badge/nf--core_template-4.2.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/4.2.2)
+[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
+[![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/FelipeMSD/arm-benefit-net)
 
 **Which trial arm is each patient most likely to respond to? Treatment-conditioned deep learning on public oncology clinical-trial transcriptomics, built step by step in PyTorch, with leakage-safe validation.**
 
-📄 **Full report (Nature-style):** [`docs/report.md`](docs/report.md) · 🎓 **Course:** [`lessons/`](lessons/)
+📄 **Full report (Nature-style):** [`docs/report.md`](docs/report.md) · 🎓 **Course:** [`lessons/`](lessons/) · ⚙️ **Nextflow pipeline:** [usage](docs/usage.md), [output](docs/output.md)
 
 ## Key findings
 Data: I-SPY2 (GSE194040): 741 randomised HER2-negative breast cancer patients, 7 drug arms plus a shared control. IMvigor210: 348 patients on atezolizumab, used as an external test.
@@ -22,6 +27,39 @@ Data: I-SPY2 (GSE194040): 741 randomised HER2-negative breast cancer patients, 7
 | | |
 |---|---|
 | ![](docs/figures/fig2_prediction.png) | ![](docs/figures/fig3_benefit.png) |
+
+## Run it as a Nextflow pipeline
+
+The whole analysis is also an [nf-core](https://nf-co.re/)-style Nextflow DSL2 pipeline, built from the nf-core template, so it runs the same on a laptop, an HPC cluster or the cloud.
+
+```bash
+# quick check on a synthetic 4-arm trial (a few minutes, no real data)
+nextflow run FelipeMSD/arm-benefit-net -profile test,docker --outdir results_test
+
+# the published I-SPY2 analysis, downloaded from GEO
+nextflow run FelipeMSD/arm-benefit-net -r 0.2.0 -profile test_full,docker --outdir results_ispy2
+```
+
+```mermaid
+flowchart LR
+    S[samplesheet<br/>nf-schema validated] --> P[PREPARE_COHORT<br/>tidy cohort + SHA-256]
+    P --> C[COHORT_SUMMARY<br/>Table 1, batch check]
+    P --> B1[BENCHMARK_FOLD<br/>rep 0 · fold 0]
+    P --> B2[BENCHMARK_FOLD<br/>rep 0 · fold 1]
+    P --> Bn[BENCHMARK_FOLD<br/>… repeats × folds]
+    B1 & B2 & Bn --> E[EVALUATE<br/>Tables 2–4]
+    B1 & B2 & Bn -. tuning .-> X[EXPLAIN<br/>Integrated Gradients]
+    P --> X
+    C & E & X --> M[MultiQC report]
+```
+
+- **Scatter/gather:** each outer cross-validation fold is its own task (`repeats × folds` in parallel), gathered by `EVALUATE`. With `-resume`, changing only the evaluation does not retrain any model.
+- **Validated inputs:** the samplesheet and every parameter are checked against JSON schemas (nf-schema) before anything runs. The same schema drives `--help` and the Seqera Platform launch form.
+- **Containers:** every step runs in `ghcr.io/felipemsd/arm-benefit-net:<version>`, built from this repository's `Dockerfile` by GitHub Actions. Conda and Wave profiles are also available.
+- **Tests:** `pytest` for the Python package, `nf-test` for each module and the whole pipeline (snapshots plus content assertions), and `nf-core pipelines lint` in CI. Lint exceptions are listed, with reasons, in `.nf-core.yml`.
+- **One source of truth:** modules only call the `armbenefit` CLI. The numbered scripts below call the same package functions, and both reproduce the published tables exactly.
+
+See [`docs/usage.md`](docs/usage.md) for the samplesheet and parameters, [`docs/output.md`](docs/output.md) for the outputs, and [lesson 11](lessons/11_nextflow_nf_core.md) for how a Python analysis becomes an nf-core-style pipeline.
 
 ## Reproduce
 ```bash
@@ -50,11 +88,14 @@ python scripts/07_imvigor210.py             # Tables 6-7, Fig 6
 | 08 | Transformers and foundation models | attention, `huggingface_hub`, BulkFormer |
 | 09 | Custom losses and transfer | Cox partial likelihood, DeepCox, external validation |
 | 10 | Explainability and reporting | Captum Integrated Gradients, writing negative results |
+| 11 | From script to pipeline | Nextflow DSL2, nf-core template, nf-schema, containers, nf-test |
 
 ## Repository map
 | Folder | Content |
 |---|---|
-| `src/armbenefit/` | data loaders, leakage-safe CV and metrics, models (ArmNet, baselines, DeepCox) |
+| `src/armbenefit/` | data loaders, leakage-safe CV and metrics, models (ArmNet, baselines, DeepCox), pipeline steps, `armbenefit` CLI |
+| `main.nf`, `workflows/`, `modules/`, `subworkflows/`, `conf/` | the Nextflow pipeline (nf-core template structure) |
+| `assets/` | samplesheet schemas, example samplesheets, synthetic test trial, gene sets, MultiQC config |
 | `scripts/` | numbered scripts reproducing every table and figure |
 | `results/` | aggregate result tables (no patient-level data) |
 | `docs/` | report, figures, references |

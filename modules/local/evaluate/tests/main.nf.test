@@ -33,13 +33,15 @@ nextflow_process {
         then {
             assert process.success
             def names = process.out.results[0][1].collect { f -> file(f).name }
-            def t2 = path(process.out.results[0][1].find { f -> file(f).name == 'table2_prediction.csv' }).csv
+            def t2lines = path(process.out.results[0][1].find { f -> file(f).name == 'table2_prediction.csv' }).readLines().findAll { l -> l }
+            def t2head  = t2lines[0].split(',') as List
+            def t2rows  = t2lines.drop(1).collect { l -> l.split(',') }
             assertAll(
                 { assert names.containsAll(['table2_prediction.csv', 'table3_benefit.csv', 'table4_policy.csv',
                                             'fig2_prediction.png', 'fig3_benefit.png', 'fig4_policy.png']) },
-                { assert t2.rowCount == 2 },
-                { assert t2.columns['n'].every { n -> (n as int) == 240 } },
-                { assert t2.columns['auc'].every { a -> (a as double) > 0 && (a as double) < 1 } }
+                { assert t2rows.size() == 2 },
+                { assert t2rows.every { r -> (r[t2head.indexOf('n')] as double) == 240 } },
+                { assert t2rows.every { r -> (r[t2head.indexOf('auc')] as double) > 0 && (r[t2head.indexOf('auc')] as double) < 1 } }
             )
         }
     }

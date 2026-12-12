@@ -156,4 +156,9 @@ If you update images or graphics, follow the nf-core [style guidelines](https://
 
 ## Pipeline specific contribution guidelines
 
-<!-- TODO nf-core: Add any pipeline specific contribution guidelines here, such as coding styles, procedures, checklists etc. -->
+## Pipeline-specific guidelines
+
+- **One source of truth.** Analysis code lives in the Python package (`src/armbenefit/`); modules only call the `armbenefit` CLI. Change the package, then the module.
+- **Three test layers.** `pytest -q` (package, synthetic data), `nf-test test --profile=+docker` (each module and the pipeline), and `nextflow run . -profile test,docker` (end to end).
+- **No patient-level outputs in git.** Out-of-fold predictions stay in `work/`; only aggregate tables and figures are published.
+- **Container.** If you change dependencies, update `environment.yml`, the `Dockerfile` and each module's `environment.yml` together, and bump the image tag.

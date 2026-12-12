@@ -1,0 +1,93 @@
+{
+    "synthetic trial - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "explain.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig5_explainability.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig5_explainability_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table5_ig_top_genes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "fig5_explainability_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table5_ig_top_genes_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "2": [
+                    [
+                        "EXPLAIN",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "3": [
+                    [
+                        "EXPLAIN",
+                        "python",
+                        "3.11.11"
+                    ]
+                ],
+                "mqc": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "fig5_explainability_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table5_ig_top_genes_mqc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        [
+                            "explain.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig5_explainability.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "fig5_explainability_mqc.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "table5_ig_top_genes.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions_armbenefit": [
+                    [
+                        "EXPLAIN",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "EXPLAIN",
+                        "python",
+                        "3.11.11"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:47:40.638611352",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

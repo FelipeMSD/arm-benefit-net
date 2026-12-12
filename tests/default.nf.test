@@ -26,12 +26,14 @@ nextflow_pipeline {
             def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'samplesheet_local.csv'])
             // stable_content: files whose content is deterministic (see tests/.nftignore)
             def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
-            def table2 = path("$outputDir/evaluate/synthetic/table2_prediction.csv").csv
             assert workflow.success
+            def t2lines = path("$outputDir/evaluate/synthetic/table2_prediction.csv").readLines().findAll { l -> l }
+            def t2head  = t2lines[0].split(',') as List
+            def t2rows  = t2lines.drop(1).collect { l -> l.split(',') }
             assertAll(
                 // every model was evaluated on all 240 synthetic patients
-                { assert table2.rowCount == 7 },
-                { assert table2.columns['n'].every { n -> (n as int) == 240 } },
+                { assert t2rows.size() == 7 },
+                { assert t2rows.every { r -> (r[t2head.indexOf('n')] as double) == 240 } },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
                     removeNextflowVersion("$outputDir/pipeline_info/armbenefit_software_mqc_versions.yml"),

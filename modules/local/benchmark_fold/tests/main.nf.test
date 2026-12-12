@@ -18,12 +18,15 @@ nextflow_process {
         }
         then {
             assert process.success
-            def oof = path(process.out.oof[0][1]).csv(sep: ',', decompress: true)
+            def lines  = path(process.out.oof[0][1]).linesGzip.findAll { l -> l }
+            def header = lines[0].split(',') as List
+            def rows   = lines.drop(1).collect { l -> l.split(',') }
+            def pCtrl  = header.indexOf('p_CTRL')
             assertAll(
                 // 240 patients / 3 folds = 80 held-out patients, predicted by each of 2 models
-                { assert oof.rowCount == 160 },
-                { assert oof.columnNames.containsAll(['p_CTRL', 'p_ARM_A', 'p_ARM_B', 'p_ARM_C', 'model', 'rep', 'fold']) },
-                { assert oof.columns['p_CTRL'].every { p -> (p as double) >= 0 && (p as double) <= 1 } },
+                { assert rows.size() == 160 },
+                { assert header.containsAll(['p_CTRL', 'p_ARM_A', 'p_ARM_B', 'p_ARM_C', 'model', 'rep', 'fold']) },
+                { assert rows.every { r -> (r[pCtrl] as double) >= 0 && (r[pCtrl] as double) <= 1 } },
                 { assert file(process.out.oof[0][1]).name == 'synthetic.rep0_fold1.oof.csv.gz' }
             )
         }

@@ -21,7 +21,7 @@ nextflow_process {
             def table1 = process.out.results[0][1].find { f -> file(f).name == 'table1_cohort.csv' }
             assertAll(
                 { assert files.containsAll(['table1_cohort.csv', 'table_platform_by_arm.csv', 'cohort_summary.json', 'fig1_cohort.png']) },
-                { assert process.out.mqc[0][1].size() == 4 },
+                { assert process.out.mqc[0][1].size() == 3 },   // Table 1, cohort overview, Figure 1
                 // Table 1 counts are deterministic
                 { assert snapshot(path(table1).text).match('table1') }
             )

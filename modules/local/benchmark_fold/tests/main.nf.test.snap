@@ -1,0 +1,77 @@
+{
+    "synthetic trial - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.rep0_fold1.oof.csv.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.rep0_fold1.tuning.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "BENCHMARK_FOLD",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "3": [
+                    [
+                        "BENCHMARK_FOLD",
+                        "python",
+                        "3.11.11"
+                    ]
+                ],
+                "oof": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.rep0_fold1.oof.csv.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "tuning": [
+                    [
+                        {
+                            "id": "synthetic",
+                            "format": "tidy"
+                        },
+                        "synthetic.rep0_fold1.tuning.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_armbenefit": [
+                    [
+                        "BENCHMARK_FOLD",
+                        "armbenefit",
+                        "0.2.0"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "BENCHMARK_FOLD",
+                        "python",
+                        "3.11.11"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-12T14:45:59.114248133",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
+        }
+    }
+}

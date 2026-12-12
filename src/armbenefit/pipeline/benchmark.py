@@ -91,4 +91,5 @@ def run_fold(clin: pd.DataFrame, expr: pd.DataFrame, arms: list[str], rep: int, 
     oof = pd.concat(records).join(clin[META])
     if verbose:
         print(f"rep {rep} fold {fold}: {len(te)} test patients, {time.time() - t0:.0f}s", flush=True)
-    return oof, pd.DataFrame(chosen)
+    # Always write the header, even when no neural network was trained (no tuning rows).
+    return oof, pd.DataFrame(chosen, columns=["rep", "fold", "model", "dropout", "weight_decay"])
