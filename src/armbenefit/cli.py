@@ -96,7 +96,7 @@ def cmd_prepare(a):
         .to_csv(f"{a.id}.checksums.tsv", sep="\t", index=False, lineterminator="\n")
     info = dict(id=a.id, format=a.format, n_patients=int(len(clin)), n_genes=int(expr.shape[1]),
                 n_arms=int(clin.arm_code.nunique()))
-    Path(f"{a.id}.prepare.json").write_text(json.dumps(info, indent=2))
+    Path(f"{a.id}.prepare.json").write_text(json.dumps(info, indent=2) + "\n")
     print(json.dumps(info))
 
 
@@ -172,7 +172,7 @@ def cmd_explain(a):
     info = explain(clin, expr, arms, out, out, dropout=do, weight_decay=wd, top_k=a.top_k,
                    explain_arms=a.arms, gene_sets=gene_sets, n_seeds=a.n_seeds,
                    n_steps=a.n_steps, n_perm=a.n_perm)
-    (out / "explain.json").write_text(json.dumps(info, indent=2))
+    (out / "explain.json").write_text(json.dumps(info, indent=2) + "\n")
     mqc_table(pd.read_csv(out / "table5_ig_top_genes.csv").groupby("arm").head(10),
               out / "table5_ig_top_genes_mqc.tsv", "Explainability (Integrated Gradients)",
               "Top genes by mean |attribution| to predicted benefit (arm vs control) of the final ensemble.")

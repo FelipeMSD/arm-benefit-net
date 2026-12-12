@@ -100,5 +100,5 @@ def cohort_summary(clin: pd.DataFrame, expr: pd.DataFrame, out_dir: Path, fig_di
         auc = cross_val_score(LogisticRegression(max_iter=2000), pcs10,
                               (clin.platform == platforms[1]).astype(int), cv=5, scoring="roc_auc")
         summary.update(platform_auc_top10_pcs=float(auc.mean()), platform_auc_sd=float(auc.std()))
-    (out_dir / "cohort_summary.json").write_text(json.dumps(summary, indent=2))
+    (out_dir / "cohort_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary

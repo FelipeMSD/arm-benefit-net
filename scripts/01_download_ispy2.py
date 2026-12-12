@@ -49,7 +49,7 @@ def main() -> None:
             urllib.request.urlretrieve(url, dest)
         manifest[name] = {"url": url, "sha256": sha256(dest), "bytes": dest.stat().st_size}
         print(f"  {name}: {manifest[name]['bytes'] / 1e6:.1f} MB  sha256={manifest[name]['sha256'][:16]}…")
-    (OUT / "MANIFEST.json").write_text(json.dumps(manifest, indent=2))
+    (OUT / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"manifest written to {OUT / 'MANIFEST.json'}")
 
 
