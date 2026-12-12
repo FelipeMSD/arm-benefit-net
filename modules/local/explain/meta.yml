@@ -1,50 +1,50 @@
 name: "explain"
-description: Fit the final ArmNet ensemble on all patients and attribute predicted arm benefit to genes with Integrated Gradients
+description: "Fit the final ArmNet ensemble on all patients and attribute predicted arm benefit to genes with Integrated Gradients"
 keywords:
   - machine-learning
   - clinical-trials
   - transcriptomics
 tools:
   - armbenefit:
-      description: Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)
+      description: "Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)"
       homepage: https://github.com/FelipeMSD/arm-benefit-net
       doi: 10.5281/zenodo.24246595
       licence: ["MIT"]
 input:
   - meta:
       type: map
-      description: Groovy map with cohort information
+      description: "Groovy map with cohort information"
   - clinical:
       type: file
-      description: Tidy clinical CSV
+      description: "Tidy clinical CSV"
       pattern: "*.clinical.csv"
   - expression:
       type: file
-      description: Tidy expression TSV
+      description: "Tidy expression TSV"
       pattern: "*.expression.tsv.gz"
   - tuning:
       type: file
-      description: Inner-CV hyperparameter choices (the most frequent ArmNet choice is used)
+      description: "Inner-CV hyperparameter choices (the most frequent ArmNet choice is used)"
       pattern: "*.tuning.csv"
   - gene_sets:
       type: file
-      description: Optional JSON {arm: {signature: [genes]}} for pre-registered enrichment tests
+      description: "Optional JSON {arm: {signature: [genes]}} for pre-registered enrichment tests"
       pattern: "*.json"
 output:
   results:
     - results:
         type: file
-        description: Top attributed genes, gene-set tests, signature weights, Figure 5
+        description: "Top attributed genes, gene-set tests, signature weights, Figure 5"
         pattern: "*.{csv,json,png}"
   mqc:
     - mqc:
         type: file
-        description: MultiQC custom-content tables and images
+        description: "MultiQC custom-content tables and images"
         pattern: "*_mqc.{tsv,png}"
   versions_armbenefit:
     - versions:
         type: string
-        description: armbenefit version (published to the `versions` topic)
+        description: "armbenefit version (published to the `versions` topic)"
 authors:
   - "@FelipeMSD"
 maintainers:

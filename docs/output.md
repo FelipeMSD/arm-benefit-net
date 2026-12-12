@@ -56,6 +56,7 @@ clinical CSV (`format: tidy`). Writes one tidy cohort that every later step uses
 ### BENCHMARK_FOLD
 
 Not published (patient-level). One task per `(repeat, fold)`:
+
 1. select the most variable genes on the training patients;
 2. z-score them;
 3. tune the networks by inner CV;

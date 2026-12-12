@@ -1,42 +1,42 @@
 name: "evaluate"
-description: Gather all folds: discrimination, calibration, randomisation-based benefit metrics and IPW policy value (Tables 2-4, Figures 2-4)
+description: "Gather all folds: discrimination, calibration, randomisation-based benefit metrics and IPW policy value (Tables 2-4, Figures 2-4)"
 keywords:
   - machine-learning
   - clinical-trials
   - transcriptomics
 tools:
   - armbenefit:
-      description: Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)
+      description: "Treatment-conditioned deep learning on oncology trial transcriptomics (this repository)"
       homepage: https://github.com/FelipeMSD/arm-benefit-net
       doi: 10.5281/zenodo.24246595
       licence: ["MIT"]
 input:
   - meta:
       type: map
-      description: Groovy map with cohort information
+      description: "Groovy map with cohort information"
   - oof:
       type: file
-      description: Out-of-fold predictions of every fold
+      description: "Out-of-fold predictions of every fold"
       pattern: "*.oof.csv.gz"
   - tuning:
       type: file
-      description: Inner-CV hyperparameter choices of every fold
+      description: "Inner-CV hyperparameter choices of every fold"
       pattern: "*.tuning.csv"
 output:
   results:
     - results:
         type: file
-        description: Tables 2-4 (prediction, benefit, policy), tuning choices and Figures 2-4
+        description: "Tables 2-4 (prediction, benefit, policy), tuning choices and Figures 2-4"
         pattern: "*.{csv,png}"
   mqc:
     - mqc:
         type: file
-        description: MultiQC custom-content tables and images
+        description: "MultiQC custom-content tables and images"
         pattern: "*_mqc.{tsv,png}"
   versions_armbenefit:
     - versions:
         type: string
-        description: armbenefit version (published to the `versions` topic)
+        description: "armbenefit version (published to the `versions` topic)"
 authors:
   - "@FelipeMSD"
 maintainers:

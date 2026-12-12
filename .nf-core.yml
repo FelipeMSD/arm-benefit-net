@@ -14,41 +14,41 @@ lint:
     - docs/images/nf-core-armbenefit_logo_light.png
     - docs/images/nf-core-armbenefit_logo_dark.png
     - .github/ISSUE_TEMPLATE/bug_report.yml
-    - .github/PULL_REQUEST_TEMPLATE.md       # adapted: PRs go to main, pytest + nf-test listed
+    - .github/PULL_REQUEST_TEMPLATE.md # adapted: PRs go to main, pytest + nf-test listed
     - assets/email_template.txt
     - docs/README.md
     - docs/CONTRIBUTING.md
-    - .github/workflows/linting.yml           # also runs on pushes to main, not only on PRs
-    - .gitignore                              # merged with the Python project's ignore rules
-    - LICENSE                                 # the project's existing MIT licence (same terms)
+    - .github/workflows/linting.yml # also runs on pushes to main, not only on PRs
+    - .gitignore # merged with the Python project's ignore rules
+    - LICENSE # the project's existing MIT licence (same terms)
   nextflow_config:
-    - manifest.name                           # FelipeMSD/arm-benefit-net, not nf-core/<name>
+    - manifest.name # FelipeMSD/arm-benefit-net, not nf-core/<name>
     - manifest.homePage
   multiqc_config:
     - report_comment
   files_exist:
-    - assets/email_template.html              # e-mail notifications skipped at creation
+    - assets/email_template.html # e-mail notifications skipped at creation
     - assets/sendmail_template.txt
     - assets/email_template.txt
-    - CODE_OF_CONDUCT.md                      # nf-core community code of conduct
+    - CODE_OF_CONDUCT.md # nf-core community code of conduct
     - assets/nf-core-armbenefit_logo_light.png
     - docs/images/nf-core-armbenefit_logo_light.png
     - docs/images/nf-core-armbenefit_logo_dark.png
     - assets/nf-core-arm-benefit-net_logo_light.png
     - docs/images/nf-core-arm-benefit-net_logo_light.png
     - docs/images/nf-core-arm-benefit-net_logo_dark.png
-    - .github/ISSUE_TEMPLATE/config.yml       # links to the nf-core Slack
-    - .github/.dockstore.yml                  # nf-core Dockstore registration
-    - .github/workflows/awstest.yml           # nf-core AWS megatests
+    - .github/ISSUE_TEMPLATE/config.yml # links to the nf-core Slack
+    - .github/.dockstore.yml # nf-core Dockstore registration
+    - .github/workflows/awstest.yml # nf-core AWS megatests
     - .github/workflows/awsfulltest.yml
-    - .github/workflows/branch.yml            # nf-core dev/master branch protection
-    - .github/workflows/pr-comment.yml        # nf-core bot comments
-    - .github/actions/get-shards/action.yml   # test sharding: one runner is enough here
-    - .github/actions/nf-test/action.yml      # nf-test runs from .github/workflows/nf-test.yml
-    - conf/igenomes.config                    # no reference genomes: expression matrices in
+    - .github/workflows/branch.yml # nf-core dev/master branch protection
+    - .github/workflows/pr-comment.yml # nf-core bot comments
+    - .github/actions/get-shards/action.yml # test sharding: one runner is enough here
+    - .github/actions/nf-test/action.yml # nf-test runs from .github/workflows/nf-test.yml
+    - conf/igenomes.config # no reference genomes: expression matrices in
     - conf/igenomes_ignored.config
-  pipeline_name_conventions: false            # repository name has hyphens by design
-  actions_awstest: false                      # no AWS megatests outside nf-core
+  pipeline_name_conventions: false # repository name has hyphens by design
+  actions_awstest: false # no AWS megatests outside nf-core
 
 template:
   org: FelipeMSD

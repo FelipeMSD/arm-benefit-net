@@ -49,8 +49,8 @@ def cohort_summary(clin: pd.DataFrame, expr: pd.DataFrame, out_dir: Path, fig_di
         lo, hi = wilson_ci(k, n)
         rows.append(dict(arm=arm, subtype=sub, n=n, pcr_n=k, pcr_rate=k / n, ci_lo=lo, ci_hi=hi))
     t1 = pd.DataFrame(rows)
-    t1.to_csv(out_dir / "table1_cohort.csv", index=False, float_format="%.3f")
-    pd.crosstab(clin.arm_code, clin.platform).to_csv(out_dir / "table_platform_by_arm.csv")
+    t1.to_csv(out_dir / "table1_cohort.csv", index=False, float_format="%.3f", lineterminator="\n")
+    pd.crosstab(clin.arm_code, clin.platform).to_csv(out_dir / "table_platform_by_arm.csv", lineterminator="\n")
 
     her2neg = clin[clin.her2.eq(0)]
     order = her2neg.groupby("arm_code").pcr.mean().sort_values().index

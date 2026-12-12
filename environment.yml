@@ -21,32 +21,32 @@
 # =============================================================================
 name: armbenefit
 channels:
-  - conda-forge          # community channel with up-to-date scientific builds
+  - conda-forge # community channel with up-to-date scientific builds
 dependencies:
-  - python=3.11          # 3.11: widely supported by torch/transformers wheels
+  - python=3.11 # 3.11: widely supported by torch/transformers wheels
   - pip
   - pip:
       # --- Deep learning core ------------------------------------------------
       - --extra-index-url https://download.pytorch.org/whl/cpu
-      - torch==2.5.1               # tensors, autograd, nn (Paszke et al., NeurIPS 2019)
-      - transformers==4.46.3       # Hugging Face model classes (Wolf et al., EMNLP 2020)
-      - huggingface_hub==0.26.5    # download pretrained weights from the Hub
-      - safetensors==0.4.5         # safe, fast weight format used by the Hub
-      - captum==0.7.0              # explainability: Integrated Gradients, etc.
+      - torch==2.5.1 # tensors, autograd, nn (Paszke et al., NeurIPS 2019)
+      - transformers==4.46.3 # Hugging Face model classes (Wolf et al., EMNLP 2020)
+      - huggingface_hub==0.26.5 # download pretrained weights from the Hub
+      - safetensors==0.4.5 # safe, fast weight format used by the Hub
+      - captum==0.7.0 # explainability: Integrated Gradients, etc.
       # --- Classical ML / statistics (baselines must come first) -------------
       - numpy==1.26.4
       - pandas==2.2.3
       - scipy==1.14.1
-      - scikit-learn==1.5.2        # ridge baselines, CV utilities, metrics
-      - lightgbm==4.5.0            # gradient boosting baseline
-      - lifelines==0.29.0          # survival analysis (Cox, C-index)
+      - scikit-learn==1.5.2 # ridge baselines, CV utilities, metrics
+      - lightgbm==4.5.0 # gradient boosting baseline
+      - lifelines==0.29.0 # survival analysis (Cox, C-index)
       - statsmodels==0.14.4
       # --- Data access --------------------------------------------------------
-      - GEOparse==2.0.4            # read GEO series (I-SPY2: GSE194040)
-      - six==1.16.0                # GEOparse imports `six` but does not declare it
+      - GEOparse==2.0.4 # read GEO series (I-SPY2: GSE194040)
+      - six==1.16.0 # GEOparse imports `six` but does not declare it
       # --- Plotting -----------------------------------------------------------
       - matplotlib==3.9.2
       # --- Engineering: tests, lint, notebooks ---------------------------------
       - pytest==8.3.3
       - ruff==0.7.4
-      - -e .                       # install this repo's package (src/armbenefit)
+      - -e . # install this repo's package (src/armbenefit)

@@ -115,9 +115,9 @@ def explain(clin: pd.DataFrame, expr: pd.DataFrame, arms: list[str], out_dir: Pa
     fig.tight_layout()
     fig.savefig(fig_dir / "fig5_explainability.png", dpi=200)
     plt.close(fig)
-    pd.DataFrame(rows_top).to_csv(out_dir / "table5_ig_top_genes.csv", index=False, float_format="%.4g")
+    pd.DataFrame(rows_top).to_csv(out_dir / "table5_ig_top_genes.csv", index=False, float_format="%.4g", lineterminator="\n")
     if rows_set:
-        pd.DataFrame(rows_set).to_csv(out_dir / "table5b_geneset_tests.csv", index=False, float_format="%.4g")
-    pd.DataFrame(weights).to_csv(out_dir / "benefit_signature_weights.csv", float_format="%.5g")
+        pd.DataFrame(rows_set).to_csv(out_dir / "table5b_geneset_tests.csv", index=False, float_format="%.4g", lineterminator="\n")
+    pd.DataFrame(weights).to_csv(out_dir / "benefit_signature_weights.csv", float_format="%.5g", lineterminator="\n")
     return dict(explain_arms=explain_arms, ig_completeness_error=deltas_out,
                 dropout=dropout, weight_decay=weight_decay)

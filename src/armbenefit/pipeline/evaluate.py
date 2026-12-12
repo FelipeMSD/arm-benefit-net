@@ -238,7 +238,7 @@ def evaluate_all(oof: pd.DataFrame, out_dir: Path, fig_dir: Path | None = None, 
     }
     fmt = {"table2_prediction": "%.3f", "table4_policy": "%.3f"}
     for name, df in tables.items():
-        df.to_csv(out_dir / f"{name}.csv", index=False, float_format=fmt.get(name, "%.4f"))
+        df.to_csv(out_dir / f"{name}.csv", index=False, float_format=fmt.get(name, "%.4f"), lineterminator="\n")
     figures(tables["table2_prediction"], tables["table3_benefit"], tables["table4_policy"],
             avg, models, fig_dir, label)
     return tables

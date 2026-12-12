@@ -34,8 +34,8 @@ def write_cohort(clin: pd.DataFrame, expr: pd.DataFrame, prefix: str | Path) -> 
     prefix = Path(prefix)
     c_path = prefix.with_name(prefix.name + ".clinical.csv")
     e_path = prefix.with_name(prefix.name + ".expression.tsv.gz")
-    clin.rename_axis("patient_id").to_csv(c_path)
-    expr.T.rename_axis("gene").to_csv(e_path, sep="\t", float_format="%.5g")
+    clin.rename_axis("patient_id").to_csv(c_path, lineterminator="\n")
+    expr.T.rename_axis("gene").to_csv(e_path, sep="\t", float_format="%.5g", lineterminator="\n")
     return c_path, e_path
 
 

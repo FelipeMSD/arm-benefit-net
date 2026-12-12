@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this software or course material, please cite it using the metadata below."
 title: "arm-benefit-net: treatment-conditioned deep learning on public oncology clinical-trial transcriptomics"
 type: software
-version: "v0.1.0"
+version: "v0.2.0"
 doi: 10.5281/zenodo.24246595
 url: "https://doi.org/10.5281/zenodo.24246595"
-date-released: 2026-11-15
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/FelipeMSD/arm-benefit-net"
 authors:
@@ -18,8 +18,8 @@ abstract: >
   (ArmNet) is benchmarked under nested, patient-level cross-validation on 741 randomised
   HER2-negative patients from I-SPY2 (GSE194040), with randomisation-based benefit metrics,
   Integrated Gradients explanations, and external transfer, deep Cox survival modelling
-  and BulkFormer embeddings in IMvigor210. Includes a Nature-style report and an
-  11-lesson PyTorch course.
+  and BulkFormer embeddings in IMvigor210. Since v0.2.0 it also runs as a Nextflow pipeline built from the nf-core
+  template. Includes a Nature-style report and a 12-lesson course on PyTorch and Nextflow.
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24246595
@@ -36,3 +36,5 @@ keywords:
   - transcriptomics
   - foundation models
   - translational oncology
+  - Nextflow
+  - nf-core

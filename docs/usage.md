@@ -18,13 +18,13 @@ Give one row per cohort with `--input`:
 --input '[path to samplesheet file]'
 ```
 
-| Column       | Description |
-| ------------ | ----------- |
-| `id`         | Cohort name: letters, digits, `_`, `.` or `-`. Used to name every output. |
+| Column       | Description                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------- |
+| `id`         | Cohort name: letters, digits, `_`, `.` or `-`. Used to name every output.                                     |
 | `format`     | `geo` (a GEO gene-level matrix plus its series matrices) or `tidy` (an expression TSV plus one clinical CSV). |
-| `expression` | Gene-level expression, **genes × patients**, tab-separated, optionally gzipped. First column: gene. |
-| `clinical_1` | `tidy`: a clinical CSV. `geo`: a GEO series matrix (`.txt.gz`). |
-| `clinical_2` | Optional second GEO series matrix (e.g. a second platform). |
+| `expression` | Gene-level expression, **genes × patients**, tab-separated, optionally gzipped. First column: gene.           |
+| `clinical_1` | `tidy`: a clinical CSV. `geo`: a GEO series matrix (`.txt.gz`).                                               |
+| `clinical_2` | Optional second GEO series matrix (e.g. a second platform).                                                   |
 
 Local paths and `https://` / `s3://` URLs both work; Nextflow downloads remote files itself.
 
@@ -56,12 +56,12 @@ nextflow run FelipeMSD/arm-benefit-net \
 
 Ready-made profiles:
 
-| Profile | What it runs |
-| ------- | ------------ |
-| `test` | A synthetic 4-arm trial bundled with the pipeline (240 patients × 300 genes; no real patient data), 1 × 3-fold CV, no tuning. A few minutes on a laptop. |
-| `test_full` | The published analysis: I-SPY2 from GEO, HER2-negative patients, 3 × 5-fold nested CV with inner tuning, pre-registered gene-set tests. Several hours on 4 CPUs. |
-| `laptop` | Caps resources at 4 CPUs / 4 GB (e.g. WSL2). Combine: `-profile test_full,docker,laptop`. |
-| `docker`, `singularity`, `apptainer`, `podman`, `conda`, `wave` | Software environment, as in every nf-core pipeline. |
+| Profile                                                         | What it runs                                                                                                                                                     |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test`                                                          | A synthetic 4-arm trial bundled with the pipeline (240 patients × 300 genes; no real patient data), 1 × 3-fold CV, no tuning. A few minutes on a laptop.         |
+| `test_full`                                                     | The published analysis: I-SPY2 from GEO, HER2-negative patients, 3 × 5-fold nested CV with inner tuning, pre-registered gene-set tests. Several hours on 4 CPUs. |
+| `laptop`                                                        | Caps resources at 4 CPUs / 4 GB (e.g. WSL2). Combine: `-profile test_full,docker,laptop`.                                                                        |
+| `docker`, `singularity`, `apptainer`, `podman`, `conda`, `wave` | Software environment, as in every nf-core pipeline.                                                                                                              |
 
 Quick check that everything works:
 
@@ -71,16 +71,16 @@ nextflow run FelipeMSD/arm-benefit-net -profile test,docker --outdir results_tes
 
 ### Main parameters
 
-| Parameter | Default | Meaning |
-| --------- | ------- | ------- |
-| `--control_arm` | `CTRL` | Arm code of the shared control. |
-| `--include_her2_positive` | `false` | Keep HER2-positive patients. In I-SPY2 they have their own small control arm, so they're excluded by default. |
-| `--cv_repeats` / `--cv_folds` | `3` / `5` | Outer cross-validation: `repeats × folds` parallel tasks. |
-| `--top_k_genes` | `2000` | Most variable genes, chosen on each training fold only (no leakage). |
-| `--tune_networks` | `true` | Inner 3-fold CV over dropout × weight decay for the neural networks. |
-| `--models` | all | Comma-separated subset, e.g. `Clinical-LR,Ridge-S,ArmNet`. |
-| `--skip_explain` | `false` | Skip the final ensemble + Integrated Gradients step. |
-| `--gene_sets` | none | JSON `{arm: {signature: [genes]}}` of pre-registered gene sets to test. |
+| Parameter                     | Default   | Meaning                                                                                                       |
+| ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| `--control_arm`               | `CTRL`    | Arm code of the shared control.                                                                               |
+| `--include_her2_positive`     | `false`   | Keep HER2-positive patients. In I-SPY2 they have their own small control arm, so they're excluded by default. |
+| `--cv_repeats` / `--cv_folds` | `3` / `5` | Outer cross-validation: `repeats × folds` parallel tasks.                                                     |
+| `--top_k_genes`               | `2000`    | Most variable genes, chosen on each training fold only (no leakage).                                          |
+| `--tune_networks`             | `true`    | Inner 3-fold CV over dropout × weight decay for the neural networks.                                          |
+| `--models`                    | all       | Comma-separated subset, e.g. `Clinical-LR,Ridge-S,ArmNet`.                                                    |
+| `--skip_explain`              | `false`   | Skip the final ensemble + Integrated Gradients step.                                                          |
+| `--gene_sets`                 | none      | JSON `{arm: {signature: [genes]}}` of pre-registered gene sets to test.                                       |
 
 See `nextflow run FelipeMSD/arm-benefit-net --help` (or `--help_full`) for all parameters.
 On Seqera Platform the same schema becomes the launch form.

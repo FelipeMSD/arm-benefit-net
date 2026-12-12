@@ -93,7 +93,7 @@ def cmd_prepare(a):
     keep = ["hr", "her2", "mp", "pcr", "arm_code", "platform", "subtype"]
     write_cohort(clin[keep], expr, a.id)
     pd.DataFrame([dict(file=p.name, sha256=sha256(p), bytes=p.stat().st_size) for p in inputs]) \
-        .to_csv(f"{a.id}.checksums.tsv", sep="\t", index=False)
+        .to_csv(f"{a.id}.checksums.tsv", sep="\t", index=False, lineterminator="\n")
     info = dict(id=a.id, format=a.format, n_patients=int(len(clin)), n_genes=int(expr.shape[1]),
                 n_arms=int(clin.arm_code.nunique()))
     Path(f"{a.id}.prepare.json").write_text(json.dumps(info, indent=2))
@@ -127,8 +127,8 @@ def cmd_benchmark(a):
     oof, tune = run_fold(clin, expr, arms, a.rep, a.fold, n_splits=a.n_splits, top_k=a.top_k,
                          tune=not a.no_tune, models=a.models)
     tag = f"{a.id}.rep{a.rep}_fold{a.fold}"
-    oof.to_csv(f"{tag}.oof.csv.gz")
-    tune.to_csv(f"{tag}.tuning.csv", index=False)
+    oof.to_csv(f"{tag}.oof.csv.gz", lineterminator="\n")
+    tune.to_csv(f"{tag}.tuning.csv", index=False, lineterminator="\n")
 
 
 def cmd_evaluate(a):
@@ -151,7 +151,8 @@ def cmd_evaluate(a):
     for f in ("fig2_prediction", "fig3_benefit", "fig4_policy"):
         mqc_image(out / f"{f}.png", out / f"{f}_mqc.png")
     if a.tuning:
-        read_tuning(a.tuning).sort_values(["rep", "fold", "model"]).to_csv(out / "tuning_choices.csv", index=False)
+        read_tuning(a.tuning).sort_values(["rep", "fold", "model"]).to_csv(
+            out / "tuning_choices.csv", index=False, lineterminator="\n")
 
 
 def cmd_explain(a):
