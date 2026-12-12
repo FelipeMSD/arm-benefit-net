@@ -78,6 +78,9 @@ The image is built from the repository's `Dockerfile` and published to GHCR by G
 
 **Snapshots vs assertions.** A snapshot (`.nf.test.snap`) stores checksums of outputs and fails if they change. That's ideal for deterministic outputs (checksums, Table 1, versions). Model metrics can differ in the last digits across CPUs and thread counts, so they're checked with **assertions** instead (row counts, value ranges, the IG completeness error), and listed in `tests/.nftignore`.
 
+### What the full run taught us about reproducibility
+Running the real analysis (`-profile test_full`) through the pipeline took 11.6 minutes (folds in parallel), against about 20 minutes for the sequential script. It reproduced the input checksums, Table 1 and the deterministic models **exactly**. The neural networks moved slightly (AUC ≤0.005), because floating-point arithmetic depends on the platform and the number of threads, and PyTorch doesn't guarantee bitwise reproducibility across platforms. Their benefit estimates moved more (e.g. a p-value from 0.013 to 0.043), while the conclusions stayed the same. A pipeline doesn't make a model stable. It makes instability *visible and measurable*, which is why the report now says so.
+
 ## 8. Linting: follow the template, document the exceptions
 `nf-core pipelines lint` checks ~180 conventions. This pipeline passes all that apply. The rest only make sense inside the nf-core organisation (Dockstore, bot comments, branch rules), and each exception is listed **with its reason** in `.nf-core.yml`. That's what reviewers want to see: deliberate deviations, not silent ones.
 
