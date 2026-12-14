@@ -5,7 +5,7 @@ type: software
 version: "v0.2.0"
 doi: 10.5281/zenodo.24246595
 url: "https://doi.org/10.5281/zenodo.24246595"
-date-released: 2026-12-18
+date-released: 2026-12-14
 license: MIT
 repository-code: "https://github.com/FelipeMSD/arm-benefit-net"
 authors:
