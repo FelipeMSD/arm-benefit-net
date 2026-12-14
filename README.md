@@ -107,7 +107,7 @@ python scripts/07_imvigor210.py             # Tables 6-7, Fig 6
 
 ## Citation
 
-Morillo Sanz Dias, F. (2026). _arm-benefit-net: treatment-conditioned deep learning on public oncology clinical-trial transcriptomics_ (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24246596
+Morillo Sanz Dias, F. (2026). _arm-benefit-net: treatment-conditioned deep learning on public oncology clinical-trial transcriptomics_ (v0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25208921
 
 To cite all versions, use the concept DOI: https://doi.org/10.5281/zenodo.24246595. GitHub's **"Cite this repository"** button (from `CITATION.cff`) gives BibTeX and APA.
 
